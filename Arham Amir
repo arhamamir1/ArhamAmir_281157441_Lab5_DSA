@@ -1,0 +1,110 @@
+# Task 1
+class Stack:
+    def __init__(self):
+        self.data = []  
+    def push(self, val):
+        self.data.append(val) 
+    def pop(self):
+        if self.is_empty():
+            return None
+        return self.data.pop()  
+    def peek(self):
+        if self.is_empty():
+            return None
+        return self.data[-1]     
+    def is_empty(self):
+        return len(self.data) == 0
+    def size(self):
+        return len(self.data)
+
+S = Stack()
+S. push (5)
+S. push (3)
+print (S.data )
+print (S.pop () )
+print (S.is_empty () )
+print (S.pop () )
+print (S.is_empty () )
+S.push (7)
+S.push (9)
+S.push (4)
+print (S.pop () )
+S.push (6)
+S.push (8)
+print (S.data )
+
+#Task 2
+class Queue:
+    def __init__(self):
+        self.data = []  
+    def enqueue(self, val):
+        self.data.append(val)  
+    def dequeue(self):
+        if self.is_empty():
+            return None
+        return self.data.pop(0)  
+    def front(self):
+        if self.is_empty():
+            return None
+        return self.data[0]
+    def is_empty(self):
+        return len(self.data) == 0
+    def size(self):
+        return len(self.data)
+
+Q = Queue()
+Q.enqueue(7)
+Q.enqueue(6)
+Q.enqueue(5)
+print(Q.data)        
+print(Q.dequeue())    
+print(Q.is_empty())  
+print(Q.dequeue())    
+print(Q.is_empty())   
+Q.enqueue(7)
+Q.enqueue(9)
+Q.enqueue(4)
+print(Q.dequeue())   
+Q.enqueue(6)
+Q.enqueue(8)
+print(Q.data)      
+
+#Task 3
+def reverse_string(txt):
+    s = Stack()
+    for c in txt:
+        s.push(c)
+    out = []
+    while not s.is_empty():
+        out.append(s.pop())
+    return ''.join(out)
+
+print("Reverse of world:", reverse_string("world"))
+print("Reverse of python:", reverse_string("python"))
+print("Reverse of 98765:", reverse_string("98765"))
+print("Reverse of popop:", reverse_string("popop"))
+
+#Task 4
+def check_balance(expression):
+    stack = Stack()
+    pairs = {'(': ')', '[': ']', '{': '}'}
+    for symbol in expression:
+        if symbol in "([{":
+            stack.push(symbol)
+        elif symbol in pairs.values():
+            last_open = stack.pop()
+            if pairs.get(last_open) != symbol:
+                return False
+    return stack.is_empty()
+
+def test_balance():
+    expressions = [
+        "()","(]","{[()]}","((()))","([{}])","(a+b)*[c-d]","( [ ) }"]
+    for exp in expressions:
+        result = check_balance(exp)
+        if result:
+            print(exp, "->", "Balanced")
+        else:
+            print(exp, "->", "Not balanced")
+
+test_balance()
